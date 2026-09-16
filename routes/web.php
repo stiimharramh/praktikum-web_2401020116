@@ -9,7 +9,7 @@ Route::get('/', function () {
 
 Route::get('/latihan-php', function () {
     $nama = 'Siti Muharramah';
-    $nilai = [50, 60, 65, 70, 55];
+    $nilai = [80, 85, 75, 90, 85];
 
     $hitungRataRata = function (array $data): float {
         $total = 0;
