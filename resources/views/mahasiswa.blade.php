@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -9,9 +10,98 @@
 
     <h1>Data Mahasiswa</h1>
 
-    @if ($nim)
-        <h2>Detail Mahasiswa</h2>
+    @if (session('berhasil'))
+        <p>{{ session('berhasil') }}</p>
     @endif
+
+    @if (session('gagal'))
+        <p>{{ session('gagal') }}</p>
+    @endif
+
+    @if ($errors->any())
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    @endif
+
+    <h2>Tambah Mahasiswa</h2>
+
+    <form action="{{ route('mahasiswa.store') }}" method="POST">
+        @csrf
+
+        <p>
+            <label for="nim">NIM:</label><br>
+            <input
+                type="text"
+                id="nim"
+                name="nim"
+                maxlength="20"
+                value="{{ old('nim') }}"
+                required
+            >
+        </p>
+
+        <p>
+            <label for="nama">Nama:</label><br>
+            <input
+                type="text"
+                id="nama"
+                name="nama"
+                maxlength="100"
+                value="{{ old('nama') }}"
+                required
+            >
+        </p>
+
+        <p>
+            <label for="email">Email:</label><br>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                maxlength="100"
+                value="{{ old('email') }}"
+                required
+            >
+        </p>
+
+        <p>
+            <label for="usia">Usia:</label><br>
+            <input
+                type="number"
+                id="usia"
+                name="usia"
+                min="15"
+                max="100"
+                value="{{ old('usia') }}"
+                required
+            >
+        </p>
+
+        <p>
+            <label for="program_studi_id">Program Studi:</label><br>
+            <select id="program_studi_id" name="program_studi_id" required>
+                <option value="">-- Pilih Program Studi --</option>
+
+                @foreach ($daftarProgramStudi as $programStudi)
+                    <option
+                        value="{{ $programStudi['id'] }}"
+                        @selected(old('program_studi_id') == $programStudi['id'])
+                    >
+                        {{ $programStudi['nama_prodi'] }}
+                    </option>
+                @endforeach
+            </select>
+        </p>
+
+        <button type="submit">Tambah Data</button>
+    </form>
+
+    <hr>
+
+    <h2>Daftar Mahasiswa</h2>
 
     @if (count($daftarMahasiswa) > 0)
         <table border="1" cellpadding="8" cellspacing="0">
@@ -37,7 +127,7 @@
             </tbody>
         </table>
     @else
-        <p>Data mahasiswa tidak ditemukan.</p>
+        <p>Data belum tersedia.</p>
     @endif
 
 </body>
